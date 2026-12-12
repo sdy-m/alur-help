@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ChangelogItem from '../components/ChangelogItem.astro';
 
 const releases = (await getCollection('changelog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const items = await Promise.all(
@@ -14,20 +15,9 @@ const items = await Promise.all(
   <div class="alur-timeline">
     {
       items.map(({ r, latest, Content }) => (
-        <article class="alur-timeline-item" data-latest={latest ? 'true' : 'false'}>
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 class="m-0 text-lg font-bold text-ink">
-              <span class="font-mono text-base">v{r.data.version}</span> — {r.data.title}
-            </h2>
-            {latest && <span class="rounded-md bg-ochre-soft px-2 py-0.5 text-xs font-semibold text-ochre-ink">Latest</span>}
-          </div>
-          <p class="m-0 mt-1 text-sm text-muted">
-            {r.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
-          </p>
-          <div class="alur-prose mt-3 !text-base">
-            <Content />
-          </div>
-        </article>
+        <ChangelogItem version={r.data.version} title={r.data.title} date={r.data.date} latest={latest}>
+          <Content />
+        </ChangelogItem>
       ))
     }
   </div>

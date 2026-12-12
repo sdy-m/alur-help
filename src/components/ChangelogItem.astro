@@ -1,0 +1,31 @@
+---
+interface Props {
+  version: string;
+  title: string;
+  date: Date;
+  latest?: boolean;
+}
+
+const { version, title, date, latest = false } = Astro.props;
+const dateLabel = date.toLocaleDateString('en-GB', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article class="alur-timeline-item" data-latest={latest ? 'true' : 'false'}>
+  <div class="flex flex-wrap items-center gap-2">
+    <h2 class="m-0 text-lg font-bold text-ink">
+      <span class="font-mono text-base">v{version}</span> — {title}
+    </h2>
+    {latest && <span class="rounded-md bg-ochre-soft px-2 py-0.5 text-xs font-semibold text-ochre-ink">Latest</span>}
+  </div>
+  <time datetime={date.toISOString().slice(0, 10)} class="mt-1 block text-sm text-muted">
+    {dateLabel}
+  </time>
+  <div class="alur-prose mt-3 !text-base">
+    <slot />
+  </div>
+</article>

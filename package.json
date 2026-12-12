@@ -3,7 +3,7 @@
     "version":  "0.1.0",
     "description":  "Alur help, guides and changelog site",
     "scripts":  {
-                    "dev":  "astro dev",
+                    "dev":  "astro dev --port 3000 --host",
                     "build":  "astro build",
                     "preview":  "astro preview",
                     "check":  "astro check"

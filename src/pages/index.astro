@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideCard from '../components/GuideCard.astro';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 const releases = (await getCollection('changelog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -20,22 +21,20 @@ const latest = releases[0];
     <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
       {
         guides.map((g) => (
-          <li>
-            <a href={`/guides/${g.id}`} class="block h-full rounded-xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-sage">
-              <span class="mb-2 inline-block rounded-md bg-sage-soft px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-sage">{g.data.tag}</span>
-              <span class="block font-serif text-lg font-semibold text-ink">{g.data.title}</span>
-              <span class="mt-1 block text-sm leading-relaxed text-muted">{g.data.description}</span>
-            </a>
-          </li>
+          <GuideCard
+            href={`/guides/${g.id}`}
+            tag={g.data.tag}
+            title={g.data.title}
+            description={g.data.description}
+          />
         ))
       }
-      <li>
-        <a href="/faq" class="block h-full rounded-xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-sage">
-          <span class="mb-2 inline-block rounded-md bg-sage-soft px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-sage">FAQ</span>
-          <span class="block font-serif text-lg font-semibold text-ink">FAQ &amp; troubleshooting</span>
-          <span class="mt-1 block text-sm leading-relaxed text-muted">App Lock, recovery codes, reconnecting sync, and restoring a backup.</span>
-        </a>
-      </li>
+      <GuideCard
+        href="/faq"
+        tag="FAQ"
+        title="FAQ & troubleshooting"
+        description="App Lock, recovery codes, reconnecting sync, and restoring a backup."
+      />
     </ul>
   </section>
 

@@ -39,7 +39,7 @@ const updatedLabel = updated.toLocaleDateString('en-GB', { year: 'numeric', mont
       <p class="mt-3 text-base leading-relaxed text-muted">{description}</p>
     </header>
 
-    <div class="alur-prose"><slot /></div>
+    <div class="alur-prose" data-pagefind-body><slot /></div>
 
     {
       (prevGuide || nextGuide) && (

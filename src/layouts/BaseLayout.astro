@@ -1,7 +1,4 @@
 ---
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/source-serif-4';
-import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -9,15 +6,24 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'User manual, privacy architecture, and release notes for Alur, a calm, local-first timeline journal by SDY Works.',
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
 } = Astro.props;
 
 const siteOrigin = 'https://help.alur.sdyworks.com';
-const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const normalizedPath =
+  canonicalPath
+    .replace(/\/index\.html$/, '/')
+    .replace(/\.html$/, '')
+    .replace(/(.+)\/$/, '$1') || '/';
+const canonicalUrl = new URL(normalizedPath, siteOrigin).toString();
 const fullTitle = title === 'Alur Help' ? 'Alur Help — User Manual & Trust Hub' : `${title} — Alur Help`;
 const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
@@ -29,7 +35,7 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -39,7 +45,10 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     <meta property="og:site_name" content="Alur Help" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
   </head>
   <body class="flex min-h-dvh flex-col bg-canvas text-ink antialiased">
     <a

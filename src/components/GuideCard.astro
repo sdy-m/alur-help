@@ -1,0 +1,25 @@
+---
+interface Props {
+  href: string;
+  tag: string;
+  title: string;
+  description: string;
+}
+
+const { href, tag, title, description } = Astro.props;
+---
+
+<li>
+  <a
+    href={href}
+    class="group block h-full rounded-xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-sage"
+  >
+    <span class="mb-2 inline-block rounded-md bg-sage-soft px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-sage">
+      {tag}
+    </span>
+    <span class="block font-serif text-lg font-semibold text-ink transition-colors group-hover:text-sage">
+      {title}
+    </span>
+    <span class="mt-1 block text-sm leading-relaxed text-muted">{description}</span>
+  </a>
+</li>
