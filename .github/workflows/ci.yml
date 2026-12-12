@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+      - name: Verify zero first-party JavaScript in dist/
+        run: |
+          js_files=$(find dist -type f -name '*.js')
+          if [ -n "$js_files" ]; then
+            echo "Unexpected JS files in dist/:"
+            echo "$js_files"
+            exit 1
+          fi
