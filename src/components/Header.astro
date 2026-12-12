@@ -1,0 +1,44 @@
+---
+const pathname = Astro.url.pathname;
+const navLinks = [
+  { href: '/#guides', label: 'Guides', match: '/guides' },
+  { href: '/faq', label: 'FAQ', match: '/faq' },
+  { href: '/changelog', label: 'Changelog', match: '/changelog' },
+];
+---
+
+<header class="border-b border-hairline bg-canvas">
+  <div class="mx-auto flex max-w-[880px] flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6">
+    <a href="/" class="inline-flex items-center gap-2.5 text-ink no-underline">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="h-7 w-7 shrink-0" aria-hidden="true">
+        <rect x="34" y="20" width="32" height="15" rx="7.5" fill="var(--alur-sage)"></rect>
+        <circle cx="79" cy="27.5" r="7.5" fill="var(--alur-ochre)"></circle>
+        <rect x="23" y="42.5" width="44" height="15" rx="7.5" fill="var(--alur-sage)"></rect>
+        <rect x="12" y="65" width="44" height="15" rx="7.5" fill="currentColor"></rect>
+      </svg>
+      <span class="text-base font-bold tracking-tight">Alur Help</span>
+    </a>
+    <nav aria-label="Primary" class="flex items-center gap-5 text-sm font-medium">
+      {
+        navLinks.map((item) => {
+          const active = pathname.startsWith(item.match);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={['no-underline transition-colors', active ? 'font-semibold text-sage' : 'text-muted hover:text-ink']}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href="https://alur.sdyworks.com"
+        class="inline-flex items-center gap-1 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-sm font-semibold text-ink no-underline transition-colors hover:border-sage hover:text-sage"
+      >
+        Open Alur <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+</header>

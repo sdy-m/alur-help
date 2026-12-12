@@ -1,0 +1,73 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface NavGuide {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  tag: string;
+  updated: Date;
+  appVersion: string;
+  prevGuide?: NavGuide;
+  nextGuide?: NavGuide;
+}
+
+const { title, description, tag, updated, appVersion, prevGuide, nextGuide } = Astro.props;
+const updatedLabel = updated.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="mx-auto max-w-[65ch]">
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <a href="/#guides" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline transition-colors hover:text-sage">
+        <span aria-hidden="true">←</span> All guides
+      </a>
+    </nav>
+
+    <header class="mb-8 border-b border-hairline pb-7">
+      <div class="mb-3 flex flex-wrap items-center gap-2.5 text-xs font-medium">
+        <span class="inline-block rounded-md bg-sage-soft px-2.5 py-0.5 font-semibold uppercase tracking-wider text-sage">{tag}</span>
+        <span class="text-muted">Reviewed for Alur {appVersion}</span>
+        <span aria-hidden="true" class="text-muted">·</span>
+        <span class="text-muted">Updated {updatedLabel}</span>
+      </div>
+      <h1 class="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2.15rem] sm:leading-[1.2]">{title}</h1>
+      <p class="mt-3 text-base leading-relaxed text-muted">{description}</p>
+    </header>
+
+    <div class="alur-prose"><slot /></div>
+
+    {
+      (prevGuide || nextGuide) && (
+        <nav aria-label="Guide pagination" class="mt-12 grid grid-cols-1 gap-3 border-t border-hairline pt-7 sm:grid-cols-2">
+          {prevGuide ? (
+            <a href={`/guides/${prevGuide.id}`} class="group rounded-xl border border-hairline bg-surface p-4 no-underline transition-colors hover:border-sage">
+              <span class="block text-xs font-medium text-muted">← Previous</span>
+              <span class="mt-1 block text-sm font-semibold text-ink group-hover:text-sage">{prevGuide.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {nextGuide && (
+            <a href={`/guides/${nextGuide.id}`} class="group rounded-xl border border-hairline bg-surface p-4 text-left no-underline transition-colors hover:border-sage sm:text-right">
+              <span class="block text-xs font-medium text-muted">Next →</span>
+              <span class="mt-1 block text-sm font-semibold text-ink group-hover:text-sage">{nextGuide.title}</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+
+    <aside class="no-print mt-10 rounded-xl border border-hairline bg-surface p-5 text-sm text-muted">
+      <p class="m-0 leading-relaxed">
+        <strong class="font-semibold text-ink">Still need a hand?</strong>
+        Email <a href="mailto:support@sdyworks.com" class="font-medium text-sage underline underline-offset-2">support@sdyworks.com</a>.
+        Replies come from SDY Works support.
+      </p>
+    </aside>
+  </article>
+</BaseLayout>

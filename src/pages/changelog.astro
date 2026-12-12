@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const releases = (await getCollection('changelog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const items = await Promise.all(
+  releases.map(async (r, i) => ({ r, latest: i === 0, Content: (await render(r)).Content })),
+);
+---
+
+<BaseLayout title="Changelog" description="Release notes for every shipped version of Alur.">
+  <h1 class="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Release notes</h1>
+  <p class="mb-10 mt-3 text-muted">What changed in each shipped version of Alur.</p>
+  <div class="alur-timeline">
+    {
+      items.map(({ r, latest, Content }) => (
+        <article class="alur-timeline-item" data-latest={latest ? 'true' : 'false'}>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="m-0 text-lg font-bold text-ink">
+              <span class="font-mono text-base">v{r.data.version}</span> — {r.data.title}
+            </h2>
+            {latest && <span class="rounded-md bg-ochre-soft px-2 py-0.5 text-xs font-semibold text-ochre-ink">Latest</span>}
+          </div>
+          <p class="m-0 mt-1 text-sm text-muted">
+            {r.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+          </p>
+          <div class="alur-prose mt-3 !text-base">
+            <Content />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

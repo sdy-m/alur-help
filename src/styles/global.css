@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Alur Help & Trust Hub (help.alur.sdyworks.com)
+   Tailwind CSS v4 + Alur Chronology Nodes Light / Soft-Dark Design Tokens
+   Zero client JS required — automatic system theme via prefers-color-scheme
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* 1. Brand & Semantic Tokens (Light Mode Default: Alabaster Cream) */
+:root {
+  color-scheme: light dark;
+
+  --alur-bg: #F7F6F2;
+  --alur-surface: #FFFFFF;
+  --alur-surface-subtle: #F1EFE9;
+  --alur-border: #E5E2D9;
+
+  --alur-ink: #121C1A;
+  --alur-ink-body: #253330;
+  --alur-muted: #6B7280;
+
+  --alur-sage: #3D6B5E;
+  --alur-sage-hover: #2F564B;
+  --alur-sage-soft: #EBF2EF;
+
+  --alur-ochre: #C98A4B;
+  --alur-ochre-soft: #FBF3EA;
+  --alur-ochre-ink: #8A5622;
+
+  /* Pagefind UI hooks (ready when Pagefind is added later) */
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--alur-sage);
+  --pagefind-ui-text: var(--alur-ink);
+  --pagefind-ui-background: var(--alur-surface);
+  --pagefind-ui-border: var(--alur-border);
+  --pagefind-ui-tag: var(--alur-sage-soft);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 10px;
+  --pagefind-ui-font: var(--font-sans);
+}
+
+/* 2. Soft-Dark Mode (Midnight Pine — zero JS, respects OS preference) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --alur-bg: #121C1A;
+    --alur-surface: #1A2825;
+    --alur-surface-subtle: #162220;
+    --alur-border: #2B3E3A;
+
+    --alur-ink: #F7F6F2;
+    --alur-ink-body: #DCE3E0;
+    --alur-muted: #9CA3AF;
+
+    --alur-sage: #4E8575;
+    --alur-sage-hover: #639E8D;
+    --alur-sage-soft: #1E322D;
+
+    --alur-ochre: #D99B5A;
+    --alur-ochre-soft: #2A2218;
+    --alur-ochre-ink: #F0BE86;
+  }
+}
+
+/* 3. Tailwind v4 Theme Bridge */
+@theme {
+  --color-canvas: var(--alur-bg);
+  --color-surface: var(--alur-surface);
+  --color-surface-subtle: var(--alur-surface-subtle);
+  --color-hairline: var(--alur-border);
+  --color-ink: var(--alur-ink);
+  --color-ink-body: var(--alur-ink-body);
+  --color-muted: var(--alur-muted);
+  --color-sage: var(--alur-sage);
+  --color-sage-hover: var(--alur-sage-hover);
+  --color-sage-soft: var(--alur-sage-soft);
+  --color-ochre: var(--alur-ochre);
+  --color-ochre-soft: var(--alur-ochre-soft);
+  --color-ochre-ink: var(--alur-ochre-ink);
+
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* 4. Base Document Defaults */
+@layer base {
+  html {
+    background-color: var(--alur-bg);
+    color: var(--alur-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--alur-bg);
+    color: var(--alur-ink);
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--alur-sage);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* 5. Editorial Prose for Evergreen Guides & Manual Pages */
+.alur-prose {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--alur-ink-body);
+  max-width: 65ch;
+}
+
+.alur-prose h2,
+.alur-prose h3,
+.alur-prose h4 {
+  font-family: var(--font-sans);
+  color: var(--alur-ink);
+  letter-spacing: -0.015em;
+  scroll-margin-top: 5rem;
+}
+
+.alur-prose h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--alur-border);
+}
+
+.alur-prose h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.alur-prose p {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+.alur-prose a {
+  color: var(--alur-sage);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.alur-prose a:hover {
+  color: var(--alur-sage-hover);
+}
+
+.alur-prose ul,
+.alur-prose ol {
+  margin: 0 0 1.25rem 0;
+  padding-left: 1.4rem;
+}
+
+.alur-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.alur-prose strong {
+  color: var(--alur-ink);
+  font-weight: 600;
+}
+
+.alur-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--alur-surface-subtle);
+  border: 1px solid var(--alur-border);
+  border-radius: 5px;
+  padding: 0.12em 0.38em;
+  color: var(--alur-ink);
+}
+
+.alur-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  background-color: var(--alur-surface);
+  border: 1px solid var(--alur-border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.4rem 0;
+}
+
+.alur-prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* Comparison Tables (Threat Model, Recovery Codes, Backups) */
+.alur-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  background-color: var(--alur-surface);
+  border: 1px solid var(--alur-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.alur-prose th,
+.alur-prose td {
+  text-align: left;
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--alur-border);
+  vertical-align: top;
+}
+
+.alur-prose th {
+  font-weight: 600;
+  color: var(--alur-ink);
+  background-color: var(--alur-surface-subtle);
+}
+
+.alur-prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* 6. Semantic Callouts (Moss Sage Tip vs. Warm Ochre Irreversible Warning) */
+.callout-tip,
+.callout-warning {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.15rem;
+  margin: 1.5rem 0;
+}
+
+.callout-tip {
+  background-color: var(--alur-sage-soft);
+  border-left: 3px solid var(--alur-sage);
+  color: var(--alur-ink);
+}
+
+.callout-warning {
+  background-color: var(--alur-ochre-soft);
+  border-left: 3px solid var(--alur-ochre);
+  color: var(--alur-ink);
+}
+
+.callout-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.callout-tip .callout-title {
+  color: var(--alur-sage);
+}
+
+.callout-warning .callout-title {
+  color: var(--alur-ochre-ink);
+}
+
+/* 7. Zero-JS FAQ Accordions (<details> / <summary>) */
+.alur-faq details {
+  background-color: var(--alur-surface);
+  border: 1px solid var(--alur-border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.alur-faq summary {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--alur-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.alur-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.alur-faq summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--alur-sage);
+  flex-shrink: 0;
+}
+
+.alur-faq details[open] summary::after {
+  content: "–";
+}
+
+.alur-faq details[open] .faq-answer {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--alur-border);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--alur-ink-body);
+}
+
+/* 8. Changelog Vertical Timeline */
+.alur-timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--alur-border);
+}
+
+.alur-timeline-item {
+  position: relative;
+  padding-bottom: 2.25rem;
+}
+
+.alur-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 6px);
+  top: 0.4rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--alur-sage);
+}
+
+.alur-timeline-item[data-latest="true"]::before {
+  background-color: var(--alur-ochre);
+  box-shadow: 0 0 0 4px var(--alur-ochre-soft);
+}
+
+/* 9. Print Stylesheet (helpful if users print Recovery Code / Backup guides) */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .alur-prose {
+    max-width: 100%;
+    font-size: 11pt;
+  }
+}

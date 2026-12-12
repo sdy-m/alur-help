@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const releases = (await getCollection('changelog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latest = releases[0];
+---
+
+<BaseLayout title="Alur Help">
+  <section class="mb-12">
+    <h1 class="font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Alur user manual &amp; trust hub</h1>
+    <p class="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted">
+      Everything you need to set up Alur, back up your journal, and understand how it keeps your writing private.
+    </p>
+  </section>
+
+  <section id="guides" aria-labelledby="guides-heading" class="mb-12">
+    <h2 id="guides-heading" class="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Guides</h2>
+    <ul class="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+      {
+        guides.map((g) => (
+          <li>
+            <a href={`/guides/${g.id}`} class="block h-full rounded-xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-sage">
+              <span class="mb-2 inline-block rounded-md bg-sage-soft px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-sage">{g.data.tag}</span>
+              <span class="block font-serif text-lg font-semibold text-ink">{g.data.title}</span>
+              <span class="mt-1 block text-sm leading-relaxed text-muted">{g.data.description}</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href="/faq" class="block h-full rounded-xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-sage">
+          <span class="mb-2 inline-block rounded-md bg-sage-soft px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-sage">FAQ</span>
+          <span class="block font-serif text-lg font-semibold text-ink">FAQ &amp; troubleshooting</span>
+          <span class="mt-1 block text-sm leading-relaxed text-muted">App Lock, recovery codes, reconnecting sync, and restoring a backup.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  {
+    latest && (
+      <section aria-labelledby="latest-heading" class="mb-12">
+        <h2 id="latest-heading" class="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Latest release</h2>
+        <a href="/changelog" class="block rounded-xl border border-hairline bg-surface p-5 no-underline transition-colors hover:border-sage">
+          <span class="font-mono text-sm text-ochre-ink">v{latest.data.version}</span>
+          <span class="mt-1 block font-serif text-lg font-semibold text-ink">{latest.data.title}</span>
+        </a>
+      </section>
+    )
+  }
+
+  <p class="text-sm text-muted">
+    Can't find what you need? Email <a href="mailto:support@sdyworks.com" class="font-medium text-sage underline underline-offset-2">support@sdyworks.com</a>.
+  </p>
+</BaseLayout>
