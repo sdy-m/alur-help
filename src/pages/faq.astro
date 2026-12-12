@@ -2,8 +2,117 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="FAQ & troubleshooting" description="Answers about App Lock, recovery codes, sync and restoring a backup.">
+<BaseLayout
+  title="FAQ & troubleshooting"
+  description="Answers about App Lock, recovery codes, reconnecting Google Drive sync, and restoring a backup."
+>
   <h1 class="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">FAQ &amp; troubleshooting</h1>
-  <p class="mb-8 mt-3 text-muted">Draft. Questions are written in Phase 2 after checking the app UI.</p>
-  <div class="alur-faq"></div>
+  <p class="mb-10 mt-3 max-w-[60ch] text-muted">
+    Quick answers to common questions about App Lock, recovery codes, encrypted sync, and local backups.
+  </p>
+
+  <section aria-labelledby="faq-lock" class="mb-10">
+    <h2 id="faq-lock" class="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">App Lock &amp; Recovery Code</h2>
+    <div class="alur-faq">
+      <details>
+        <summary>What happens if I forget my App Lock password?</summary>
+        <div class="faq-answer">
+          <p>
+            Tap <strong>Forgot password?</strong> on the lock screen and enter the 16-character
+            <strong>App Lock Recovery Code</strong> (<code>XXXX-XXXX-XXXX-XXXX</code>) you saved when enabling App Lock.
+            Once verified, you can set a new password (which rotates to a fresh recovery code) or disable App Lock.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What if I forgot my App Lock password and lost my Recovery Code?</summary>
+        <div class="faq-answer">
+          <p>
+            Because App Lock runs strictly on your device with no server or account, SDY Works cannot reset it.
+            If you use <strong>E2EE Drive Sync</strong> or have a recent <code>.json</code> backup, you can reinstall or clear site data and restore your journal using your Sync Passphrase / Sync Recovery Code or backup file.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why is my App Lock Recovery Code different from my Sync Recovery Code?</summary>
+        <div class="faq-answer">
+          <p>
+            Your <strong>App Lock Recovery Code</strong> only unlocks the screen lock on that single device.
+            Your <strong>Sync Recovery Code</strong> unlocks your end-to-end encrypted Google Drive vault on any new or wiped device.
+            Keeping them separate ensures a stolen device cannot reset your cloud encryption key.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-sync" class="mb-10">
+    <h2 id="faq-sync" class="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Google Drive Sync &amp; Reconnect</h2>
+    <div class="alur-faq">
+      <details>
+        <summary>Why does the header say "Reconnect" on web or iPhone?</summary>
+        <div class="faq-answer">
+          <p>
+            Browser Google Sign-In access tokens expire after about an hour. Your journal continues saving locally offline; tap the <strong>Reconnect</strong> button in the header (or open <strong>Settings → Sync &amp; Backup</strong>) to refresh your Google session and sync pending changes.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can Alur read my other Google Drive files?</summary>
+        <div class="faq-answer">
+          <p>
+            No. Alur only requests the narrow <code>drive.appdata</code> scope, which grants access solely to Alur's own hidden app folder. Everything stored there is encrypted on your device before upload.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I switch Google accounts without mixing journals?</summary>
+        <div class="faq-answer">
+          <p>
+            Open <strong>Settings → Sync &amp; Backup</strong> and choose <strong>Disconnect</strong> first. You can choose to <strong>Keep local notes</strong> or <strong>Clear local DB too</strong> before connecting a different Google account.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I use Alur Pro sync on web or iPhone after buying on Android?</summary>
+        <div class="faq-answer">
+          <p>
+            Set up or run E2EE Drive Sync at least once on your Android device where <strong>Alur Pro</strong> is active. That stores a verified Pro entitlement record inside your <code>drive.appdata</code> folder. When you connect the same Google account on Desktop Web or iPhone Home Screen PWA, Alur Pro unlocks automatically.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-backup" class="mb-10">
+    <h2 id="faq-backup" class="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">Backups &amp; Restoring .json</h2>
+    <div class="alur-faq">
+      <details>
+        <summary>Will restoring a backup overwrite my newer entries?</summary>
+        <div class="faq-answer">
+          <p>
+            Not when using the default <strong>Merge (keep newest)</strong> mode. Alur shows a dry-run preview (<strong>Added</strong>, <strong>Updated</strong>, <strong>Skipped</strong>) before applying changes and keeps whichever version of each entry was edited more recently. Only <strong>Replace all</strong> overwrites your local journal.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I deleted an entry by mistake—can I get it back?</summary>
+        <div class="faq-answer">
+          <p>
+            Yes. Open <strong>Settings → Journal &amp; Library → Trash</strong> and tap <strong>Restore</strong>. Deleted entries stay in Trash for 30 days before permanent removal.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <p class="text-sm text-muted">
+    Still stuck? Email <a href="mailto:support@sdyworks.com" class="font-medium text-sage underline underline-offset-2">support@sdyworks.com</a>.
+  </p>
 </BaseLayout>
