@@ -34,6 +34,14 @@ At the top of the timeline, you can switch between two views:
 - **Day** shows entries for the selected date, paired with the 7-day strip and monthly calendar picker.
 - **All** shows your entire journal as one continuous chronological stream with date headers.
 
+<figure class="alur-figure">
+  <picture>
+    <source srcset="/images/timeline-dark.jpg" media="(prefers-color-scheme: dark)" />
+    <img class="alur-figure-phone" src="/images/timeline-light.jpg" alt="Alur vertical timeline showing Day and All views, entry filters, chronological timestamps, and tags" width="540" height="960" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption>Alur's vertical timeline automatically matches your chosen light or soft-dark theme.</figcaption>
+</figure>
+
 You can toggle sort order between **Newest** first and **Oldest** first. Your view and sort preferences are remembered across sessions.
 
 ## Tags, moods, bookmarks, and entry types
