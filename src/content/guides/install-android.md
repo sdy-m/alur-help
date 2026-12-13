@@ -3,8 +3,8 @@ title: Installing Alur on Android
 description: Install Alur from Google Play, enable the free daily writing reminder, and protect your app switcher preview.
 tag: Mobile
 order: 5
-updated: 2026-12-12
-appVersion: 0.2.1
+updated: 2026-12-13
+appVersion: 0.2.2
 ---
 
 The Android app (`com.sdyworks.alur`) packages Alur as a native offline app with Android-specific privacy and convenience features.

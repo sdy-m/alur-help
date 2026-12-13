@@ -3,8 +3,8 @@ title: Backups & E2EE Drive sync
 description: Moving your journal between devices, restoring a backup, and keeping your recovery codes safe.
 tag: Technical
 order: 3
-updated: 2026-12-12
-appVersion: 0.2.1
+updated: 2026-12-13
+appVersion: 0.2.2
 ---
 
 Whether you use free manual backups or Alur Pro's end-to-end encrypted Google Drive sync, your data stays portable and recoverable without lock-in.

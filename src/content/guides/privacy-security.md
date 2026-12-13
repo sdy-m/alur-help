@@ -3,8 +3,8 @@ title: How Alur protects your journal
 description: Plain-English privacy architecture, local-first storage, and what Alur can and cannot see.
 tag: Privacy
 order: 2
-updated: 2026-12-12
-appVersion: 0.2.1
+updated: 2026-12-13
+appVersion: 0.2.2
 ---
 
 Alur is designed so your journal belongs to you alone. There is no Alur backend server storing your entries, no user accounts, and no analytics reading what you write.

@@ -3,8 +3,8 @@ title: Getting started with Alur
 description: Write your first entry, switch between Day and All views, and organise notes with tags, moods, and bookmarks.
 tag: Guide
 order: 1
-updated: 2026-12-12
-appVersion: 0.2.1
+updated: 2026-12-13
+appVersion: 0.2.2
 ---
 
 Alur is a calm, local-first timeline journal. Everything you write lives privately on your device first, so you can open the app and write offline without creating an account.

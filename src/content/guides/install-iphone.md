@@ -3,8 +3,8 @@ title: Installing Alur on iPhone
 description: Add Alur to your iPhone or iPad Home Screen and understand how Safari tab storage works.
 tag: Mobile
 order: 4
-updated: 2026-12-12
-appVersion: 0.2.1
+updated: 2026-12-13
+appVersion: 0.2.2
 ---
 
 On iPhone and iPad, Alur runs as a full-screen offline Home Screen web app (`https://alur.sdyworks.com`) at zero cost—no App Store download required.
