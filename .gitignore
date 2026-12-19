@@ -7,3 +7,8 @@ dist/
 .wrangler/
 *.log
 .vscode/
+
+# Local planning, agent instructions & design references
+/AGENTS.md
+/PLAN.md
+/docs/
