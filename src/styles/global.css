@@ -213,6 +213,18 @@
   padding-left: 1.4rem;
 }
 
+.alur-prose ul {
+  list-style-type: disc;
+}
+
+.alur-prose ol {
+  list-style-type: decimal;
+}
+
+.alur-prose li::marker {
+  color: var(--alur-muted);
+}
+
 .alur-prose li {
   margin-bottom: 0.45rem;
 }
