@@ -3,15 +3,15 @@ title: Installing Alur on Android
 description: Install Alur from Google Play, enable the free daily writing reminder, and protect your app switcher preview.
 tag: Mobile
 order: 5
-updated: 2026-12-13
-appVersion: 0.2.2
+updated: 2026-12-31
+appVersion: 0.2.3
 ---
 
 The Android app (`com.sdyworks.alur`) packages Alur as a native offline app with Android-specific privacy and convenience features.
 
 ## Getting started on Android
 
-- Install **Alur** from Google Play (or open the web app at [alur.sdyworks.com](https://alur.sdyworks.com) in Chrome if you prefer the PWA).
+- Install **Alur** from [Google Play](https://play.google.com/store/apps/details?id=com.sdyworks.alur) (or open the web app at [alur.sdyworks.com](https://alur.sdyworks.com) in Chrome if you prefer the PWA).
 - Use **Settings → Sync & Backup → Restore from `.json`** if you are migrating entries from an earlier browser session.
 - **Hardware Back navigation** closes the editor (flushing any unsaved edits first) and open modals step by step before exiting the app.
 
